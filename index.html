@@ -61,7 +61,11 @@
     function validAmount(value){return value!==null && value!=="" && Number.isFinite(Number(value)) && Number(value)>=0}
     function copyFallback(value,button){
       const input=document.createElement("textarea");input.value=value;input.setAttribute("readonly","");input.style.position="fixed";input.style.opacity="0";document.body.appendChild(input);input.select();
-      let ok=false;try{ok=document.execCommand("copy")}catch{}input.remove();announceCopy(button,ok);
+      let ok=false;try{ok=document.execCommand("copy")}catch{}input.remove();
+      if(ok){announceCopy(button,true);return}
+      button.textContent="Buka salin manual";
+      button.onclick=()=>window.prompt("Salin nomor rekening berikut:",value);
+      button.setAttribute("aria-label","Buka dialog untuk menyalin nomor rekening secara manual");
     }
     function announceCopy(button,ok){button.textContent=ok?"Berhasil disalin":"Salin manual: pilih nomor rekening";button.setAttribute("aria-live","polite");}
     async function copyValue(value,button){
