@@ -1,0 +1,32 @@
+{
+  "nomor_resi": "ISI_NOMOR_RESI",
+  "status_refund": "MENUNGGU_PENINJAUAN",
+  "mata_uang": "IDR",
+  "total_refund": 0,
+  "pelanggan": {
+    "nama": "ISI_NAMA_PELANGGAN",
+    "nomor_telepon": null,
+    "alamat": null
+  },
+  "rekening_pengirim": {
+    "bank": null,
+    "nomor_rekening": null,
+    "nama_pemilik": null
+  },
+  "rekening_refund": [
+    {
+      "bank": "ISI_NAMA_BANK",
+      "nomor_rekening": null,
+      "nama_pemilik": null,
+      "nominal_refund": 0
+    }
+  ],
+  "tanda_tangan": {
+    "status": "BELUM_ADA",
+    "waktu": null,
+    "url": null
+  },
+  "ringkasan_total": {
+    "grand_total": 0
+  }
+}
