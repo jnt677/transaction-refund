@@ -23,5 +23,12 @@
   },
   "ringkasan_total": {
     "grand_total": null
+  },
+  "transaksi": {
+    "jenis": "Pengembalian dana (refund)",
+    "tanggal": null,
+    "nomor_referensi": null,
+    "catatan": null,
+    "status": null
   }
 }
