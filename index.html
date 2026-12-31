@@ -4,79 +4,117 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#dc2626">
+  <meta name="description" content="Informasi status dan ringkasan transaksi refund.">
+  <meta property="og:title" content="Informasi Refund">
+  <meta property="og:description" content="Informasi status dan ringkasan transaksi refund.">
   <title>Informasi Refund</title>
   <style>
-    :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0f172a;background:#f8fafc}
-    *{box-sizing:border-box}body{margin:0}main{width:100%;max-width:520px;min-height:100vh;margin:auto;padding:0 16px 32px}
-    header{display:flex;align-items:center;gap:12px;padding:18px 4px;background:#fff;border-bottom:1px solid #e2e8f0}
+    :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0f172a;background:#f8fafc;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}html{min-width:320px}body{margin:0;min-width:320px}
+    main{width:100%;max-width:520px;min-height:100vh;margin:auto;padding:0 16px 32px}
+    header{display:flex;align-items:center;padding:18px 4px;background:#fff;border-bottom:1px solid #e2e8f0}
     header .brand{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#dc2626}
     h1{font-size:19px;margin:3px 0 0;font-weight:850}
-    .card{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 2px 8px #0f172a08}
-    .hero{background:#dc2626;color:white;border:0;padding:22px;margin-top:16px}
+    .card{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 2px 8px #0f172a08}
+    .hero{background:#dc2626;color:#fff;border:0;padding:22px}
     .eyebrow{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#94a3b8}
     .hero .eyebrow{color:#fee2e2}.resi{font-size:22px;font-weight:900;overflow-wrap:anywhere;margin:10px 0 18px}
-    .status{display:inline-block;background:white;color:#991b1b;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:900;text-transform:uppercase}
-    .total{font-size:27px;font-weight:900;margin:5px 0}.muted{color:#64748b;font-size:13px}
+    .status{display:inline-block;background:#fff;color:#991b1b;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:850}
+    .total{font-size:clamp(22px,6vw,27px);font-weight:900;margin:5px 0;overflow-wrap:anywhere}
+    .muted{color:#64748b;font-size:13px;line-height:1.55}
     h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
     .field{margin:13px 0}.field-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:800}
-    .field-value{font-size:14px;font-weight:700;margin-top:5px;overflow-wrap:anywhere}
+    .field-value{font-size:14px;font-weight:700;margin-top:5px;overflow-wrap:anywhere;word-break:break-word}
     .bank-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
-    .bank-name{font-size:17px;font-weight:900;margin-top:4px}.bank-amount{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e2e8f0;margin-top:15px;padding-top:14px;font-size:13px}
-    button{border:0;border-radius:12px;background:#f1f5f9;color:#334155;padding:9px 12px;font-weight:750;cursor:pointer}
+    .bank-name{font-size:17px;font-weight:900;margin-top:4px;overflow-wrap:anywhere}
+    .bank-amount{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e2e8f0;margin-top:15px;padding-top:14px;font-size:13px}
+    button{border:0;border-radius:12px;background:#f1f5f9;color:#334155;padding:10px 13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;min-height:40px}
+    button:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
     .signature{display:block;max-width:100%;max-height:150px;object-fit:contain;margin:12px auto}
-    .grand{display:flex;justify-content:space-between;border-top:1px solid #cbd5e1;padding-top:16px;margin-top:16px;font-weight:900}
-    .error{padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;color:#9a3412;margin-top:18px}
+    .grand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #cbd5e1;padding-top:16px;margin-top:16px;font-weight:900}
+    .error,.notice{padding:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;color:#9a3412;margin-top:18px;overflow-wrap:anywhere}
+    .notice{background:#f8fafc;border-color:#cbd5e1;color:#334155}
+    .validation{margin-top:12px;padding:12px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:13px;line-height:1.5}
     footer{text-align:center;color:#94a3b8;font-size:11px;padding:22px 8px}
+    @media(max-width:360px){main{padding-left:10px;padding-right:10px}.card{padding:16px;border-radius:16px}.hero{padding:18px}.resi{font-size:20px}.bank-amount{display:block}.bank-amount strong{display:block;margin-top:5px}}
   </style>
 </head>
 <body>
   <main>
     <header><div><div class="brand">Informasi Pengiriman</div><h1>Informasi Refund</h1></div></header>
-    <div id="app" aria-live="polite"><div class="muted card">Memuat data refund…</div></div>
+    <div id="app" aria-live="polite" aria-busy="true"><div class="muted card">Memuat data refund…</div></div>
     <footer>Informasi ditampilkan berdasarkan data refund yang tersedia.</footer>
   </main>
   <script>
-    const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0);
+    // Tambahkan hostname tanda tangan yang benar-benar dipercaya bila memakai storage eksternal.
+    const ALLOWED_SIGNATURE_HOSTS = [window.location.hostname];
+    const app = document.querySelector("#app");
     const safe = value => String(value ?? "—").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    const field = (label,value) => '<div class="field"><div class="field-label">'+safe(label)+'</div><div class="field-value">'+safe(value || "Belum tersedia")+'</div></div>';
-    const copyButton = value => '<button type="button" data-copy="'+safe(value)+'" aria-label="Salin nomor rekening">Salin nomor rekening</button>';
+    const formatStatus = value => String(value ?? "Belum tersedia").replace(/[_-]+/g," ").toLocaleLowerCase("id-ID").replace(/\b\p{L}/gu, c=>c.toLocaleUpperCase("id-ID"));
+    const field = (label,value,required=false) => '<div class="field"><div class="field-label">'+safe(label)+'</div><div class="field-value">'+safe(value === null || value === undefined || value === "" ? (required ? "Data wajib belum tersedia" : "Belum tersedia") : value)+'</div></div>';
+    function money(value,currency){
+      const amount=Number(value);
+      if(!Number.isFinite(amount)) return "Nominal tidak valid";
+      try{return new Intl.NumberFormat("id-ID",{style:"currency",currency,maximumFractionDigits:currency==="IDR"?0:2}).format(amount)}
+      catch{return amount.toLocaleString("id-ID")+" "+safe(currency)}
+    }
+    function validAmount(value){return value!==null && value!=="" && Number.isFinite(Number(value)) && Number(value)>=0}
+    function copyFallback(value,button){
+      const input=document.createElement("textarea");input.value=value;input.setAttribute("readonly","");input.style.position="fixed";input.style.opacity="0";document.body.appendChild(input);input.select();
+      let ok=false;try{ok=document.execCommand("copy")}catch{}input.remove();announceCopy(button,ok);
+    }
+    function announceCopy(button,ok){button.textContent=ok?"Berhasil disalin":"Salin manual: pilih nomor rekening";button.setAttribute("aria-live","polite");}
+    async function copyValue(value,button){
+      try{if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);announceCopy(button,true)}else{copyFallback(value,button)}}
+      catch{copyFallback(value,button)}
+    }
+    function signatureMarkup(signature){
+      if(!signature?.url)return '<p class="muted">Tanda tangan belum tersedia.</p>';
+      try{
+        const url=new URL(signature.url,window.location.href);
+        if(url.protocol!=="https:" || !ALLOWED_SIGNATURE_HOSTS.includes(url.hostname)) return '<p class="muted">URL tanda tangan tidak diizinkan.</p>';
+        return '<img class="signature" src="'+safe(url.href)+'" alt="Tanda tangan customer">';
+      }catch{return '<p class="muted">URL tanda tangan tidak valid.</p>'}
+    }
     function render(data){
+      app.setAttribute("aria-busy","false");
       if(!data || !data.nomor_resi || String(data.nomor_resi).startsWith("ISI_")){
-        document.querySelector("#app").innerHTML='<div class="error"><strong>Data refund belum dikonfigurasi.</strong><p>Isi data transaksi pada file <code>data.json</code>, lalu muat ulang halaman.</p></div>';
-        return;
+        app.innerHTML='<div class="notice"><strong>Data transaksi belum dikonfigurasi.</strong><p>File publik ini hanya berisi template aman. Data transaksi asli harus disediakan melalui sumber privat dengan kontrol akses.</p></div>';return;
       }
-      const accounts = Array.isArray(data.rekening_refund) ? data.rekening_refund : [];
-      const sum = accounts.reduce((total,item)=>total+(Number(item.nominal_refund)||0),0);
-      const total = Number(data.total_refund) || sum;
-      const customer = data.pelanggan || {};
-      const sender = data.rekening_pengirim || {};
-      const signature = data.tanda_tangan || {};
-      const banks = accounts.map((item,index)=>'<section class="card"><div class="bank-head"><div><div class="eyebrow">Bank '+(index+1)+'</div><div class="bank-name">'+safe(item.bank)+'</div></div></div>'+
-        field("Nomor rekening",item.nomor_rekening)+field("Nama pemilik rekening",item.nama_pemilik)+
-        '<div class="bank-amount"><span>Nominal refund</span><strong>'+rupiah(item.nominal_refund)+'</strong></div>'+
-        (item.nomor_rekening ? '<div style="margin-top:12px">'+copyButton(item.nomor_rekening)+'</div>' : '')+'</section>').join("");
-      document.querySelector("#app").innerHTML=
-        '<section class="card hero"><div class="eyebrow">Detail pengembalian dana</div><div class="resi">'+safe(data.nomor_resi)+'</div><div class="eyebrow">Status refund</div><div style="margin-top:8px"><span class="status">'+safe(data.status_refund || "Belum tersedia")+'</span></div></section>'+
-        '<section class="card"><div class="eyebrow">Total pengembalian</div><div class="total">'+rupiah(total)+'</div><div class="muted">'+accounts.length+' rekening penerima refund</div></section>'+
-        '<section class="card"><h2>Data pelanggan</h2>'+field("Nama",customer.nama)+field("Nomor telepon",customer.nomor_telepon)+field("Alamat",customer.alamat)+'</section>'+
-        '<section class="card"><h2>Rekening pengirim</h2>'+field("Bank",sender.bank)+field("Nomor rekening",sender.nomor_rekening)+field("Nama pemilik rekening",sender.nama_pemilik)+
-        (sender.nomor_rekening ? copyButton(sender.nomor_rekening) : '')+'</section>'+
-        '<h2 style="margin:22px 4px 0">Rekening refund</h2>'+ (banks || '<section class="card muted">Belum ada rekening refund.</section>')+
-        '<section class="card"><h2>Tanda tangan customer</h2><div class="muted">'+safe(signature.status || "Belum ada")+'</div>'+
-        (signature.waktu ? '<div class="muted" style="margin-top:6px">'+safe(signature.waktu)+'</div>' : '')+
-        (signature.url ? '<img class="signature" src="'+safe(signature.url)+'" alt="Tanda tangan customer">' : '<p class="muted">Tanda tangan belum tersedia.</p>')+'</section>'+
+      const accounts=Array.isArray(data.rekening_refund)?data.rekening_refund:[];
+      const currency=String(data.mata_uang||"IDR").toUpperCase();
+      const amountsValid=accounts.every(item=>validAmount(item?.nominal_refund));
+      const sum=amountsValid?accounts.reduce((total,item)=>total+Number(item.nominal_refund),0):NaN;
+      const totalValid=validAmount(data.total_refund);
+      const grand=data.ringkasan_total?.grand_total;
+      const grandValid=validAmount(grand);
+      const totalsMatch=amountsValid && totalValid && grandValid && Number(data.total_refund)===sum && Number(grand)===sum;
+      const totalMarkup=totalsMatch?money(sum,currency):"Perlu verifikasi";
+      const validation=totalsMatch?"":'<div class="validation" role="alert">Total refund, jumlah rincian rekening, atau grand total tidak valid/tidak sesuai. Periksa data transaksi sebelum menggunakan nominal ini.</div>';
+      const customer=data.pelanggan||{},sender=data.rekening_pengirim||{},signature=data.tanda_tangan||{};
+      const copyButton=(value,label)=>'<button type="button" class="copy-button" data-copy="'+safe(value)+'" aria-label="Salin nomor rekening '+safe(label)+'">Salin nomor rekening</button>';
+      const banks=accounts.map((item,index)=>'<section class="card"><div class="bank-head"><div><div class="eyebrow">Rekening refund '+(index+1)+'</div><div class="bank-name">'+safe(item.bank||"Bank belum tersedia")+'</div></div></div>'+
+        field("Nomor rekening",item.nomor_rekening,true)+field("Nama pemilik rekening",item.nama_pemilik,true)+
+        '<div class="bank-amount"><span>Nominal refund</span><strong>'+money(item.nominal_refund,currency)+'</strong></div>'+
+        (item.nomor_rekening?'<div style="margin-top:12px">'+copyButton(item.nomor_rekening,"refund "+(item.bank||("ke-"+(index+1))))+'</div>':"")+'</section>').join("");
+      app.innerHTML=
+        '<section class="card hero"><div class="eyebrow">Detail pengembalian dana</div><div class="resi">'+safe(data.nomor_resi)+'</div><div class="eyebrow">Status refund</div><div style="margin-top:8px"><span class="status">'+safe(formatStatus(data.status_refund))+'</span></div></section>'+
+        '<section class="card"><div class="eyebrow">Total pengembalian</div><div class="total">'+totalMarkup+'</div><div class="muted">'+accounts.length+' rekening penerima refund</div>'+validation+'</section>'+
+        '<section class="card"><h2>Data pelanggan</h2>'+field("Nama",customer.nama,true)+field("Nomor telepon",customer.nomor_telepon)+field("Alamat",customer.alamat)+'</section>'+
+        '<section class="card"><h2>Rekening pengirim</h2>'+field("Bank",sender.bank,true)+field("Nomor rekening",sender.nomor_rekening,true)+field("Nama pemilik rekening",sender.nama_pemilik,true)+
+        (sender.nomor_rekening?copyButton(sender.nomor_rekening,"pengirim"):"")+'</section>'+
+        '<h2 style="margin:22px 4px 0">Rekening refund</h2>'+(banks||'<section class="card muted">Belum ada rekening refund.</section>')+
+        '<section class="card"><h2>Tanda tangan customer</h2><div class="muted">'+safe(formatStatus(signature.status||"Belum ada"))+'</div>'+
+        (signature.waktu?'<div class="muted" style="margin-top:6px">'+safe(signature.waktu)+'</div>':"")+signatureMarkup(signature)+'</section>'+
         '<section class="card"><h2>Ringkasan total</h2>'+
-        accounts.map(item=>'<div class="bank-amount" style="border:0;margin:0;padding:7px 0"><span>'+safe(item.bank)+'</span><strong>'+rupiah(item.nominal_refund)+'</strong></div>').join("")+
-        '<div class="grand"><span>Grand Total</span><span>'+rupiah(total)+'</span></div></section>';
-      document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
-        try{await navigator.clipboard.writeText(button.dataset.copy);button.textContent="Tersalin";setTimeout(()=>button.textContent="Salin nomor rekening",1600)}
-        catch{button.textContent="Gagal menyalin"}
-      }));
+        accounts.map(item=>'<div class="bank-amount" style="border:0;margin:0;padding:7px 0"><span>'+safe(item.bank||"Bank")+'</span><strong>'+money(item.nominal_refund,currency)+'</strong></div>').join("")+
+        '<div class="grand"><span>Grand Total</span><span>'+totalMarkup+'</span></div>'+validation+'</section>';
+      app.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",()=>copyValue(button.dataset.copy,button)));
     }
     fetch("./data.json",{cache:"no-store"})
-      .then(response=>{if(!response.ok) throw new Error("HTTP "+response.status);return response.json()})
+      .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()})
       .then(render)
-      .catch(error=>{document.querySelector("#app").innerHTML='<div class="error"><strong>Data refund gagal dimuat.</strong><p>Pastikan <code>data.json</code> tersedia di folder yang sama dengan halaman ini.</p><small>'+safe(error.message)+'</small></div>';});
+      .catch(error=>{app.setAttribute("aria-busy","false");app.innerHTML='<div class="error"><strong>Data refund gagal dimuat.</strong><p>Pastikan sumber data tersedia dan berformat JSON valid.</p><small>'+safe(error.message)+'</small></div>';});
   </script>
 </body>
 </html>
