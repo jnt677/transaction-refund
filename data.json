@@ -1,24 +1,24 @@
 {
-  "nomor_resi": "ISI_NOMOR_RESI",
+  "nomor_resi": "JO",
   "status_refund": "MENUNGGU_PENINJAUAN",
   "mata_uang": "IDR",
-  "total_refund": 0,
+  "total_refund": 10000000,
   "pelanggan": {
-    "nama": "ISI_NAMA_PELANGGAN",
+    "nama": "DIKDIK HERDIANSYAH",
     "nomor_telepon": null,
     "alamat": null
   },
   "rekening_pengirim": {
-    "bank": null,
-    "nomor_rekening": null,
-    "nama_pemilik": null
+    "bank": Artha Graha Internasional,
+    "nomor_rekening": 9999088247295342,
+    "nama_pemilik": JNE Express
   },
   "rekening_refund": [
     {
-      "bank": "ISI_NAMA_BANK",
-      "nomor_rekening": null,
-      "nama_pemilik": null,
-      "nominal_refund": 0
+      "bank": "BCA",
+      "nomor_rekening": 3211046200,
+      "nama_pemilik": DIKDIK HERDIANSYAH,
+      "nominal_refund": 10000000
     }
   ],
   "tanda_tangan": {
@@ -27,6 +27,6 @@
     "url": null
   },
   "ringkasan_total": {
-    "grand_total": 0
+    "grand_total": 10000000
   }
 }
