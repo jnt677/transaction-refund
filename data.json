@@ -9,15 +9,15 @@
     "alamat": null
   },
   "rekening_pengirim": {
-    "bank": Artha Graha Internasional,
-    "nomor_rekening": 9999088247295342,
-    "nama_pemilik": JNE Express
+    "bank": "Artha Graha Internasional",
+    "nomor_rekening": "9999088247295342",
+    "nama_pemilik": "JNE Express"
   },
   "rekening_refund": [
     {
       "bank": "BCA",
-      "nomor_rekening": 3211046200,
-      "nama_pemilik": DIKDIK HERDIANSYAH,
+      "nomor_rekening": "3211046200",
+      "nama_pemilik": "DIKDIK HERDIANSYAH",
       "nominal_refund": 10000000
     }
   ],
